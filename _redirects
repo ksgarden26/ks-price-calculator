@@ -2,11 +2,14 @@
 /new-customer/ https://script.google.com/macros/s/AKfycbwhJN9kg6wRQjSyZphtsiMx5Tcd3lUuYMhrRL2FfIs90kU6ziEh2GnhmRGvKJBVTZTa/exec 302
 /about /about-me/ 301
 /about/ /about-me/ 301
-/news /garden-new-advice/ 301
-/news/ /garden-new-advice/ 301
+/news / 302
+/news/ / 302
 /privacy /privacy-policy/ 301
 /privacy/ /privacy-policy/ 301
 /garden-service-prices /prices/ 301
 /maintenance-plans /plans/ 301
 /review /reviews/#leave-a-review 301
 /review/ /reviews/#leave-a-review 301
+
+/garden-new-advice / 302
+/garden-new-advice/ / 302
