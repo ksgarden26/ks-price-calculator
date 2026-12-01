@@ -113,3 +113,13 @@ html{box-sizing:border-box}body{margin:0}*,*::before,*::after{box-sizing:inherit
 .user-website .site-nav-v2 .ks-nav-quote:hover,.user-website .site-nav-v2 .ks-nav-quote:focus-visible{background:#173d25!important}
 @media(min-width:1180px){.user-website .site-nav-v2 .nav2-links{gap:clamp(8px,1.1vw,20px)}.user-website .site-nav-v2 .nav2-link a{font-size:14px;white-space:nowrap}}
 @media(max-width:1179px){.user-website .site-nav-v2 .ks-nav-quote{margin:16px 0;width:100%;white-space:normal}}
+
+/* Larger round Christmas badge; reserve enough header space on every screen. */
+.user-website .site-nav-v2 .nav2-inner{min-height:132px!important}
+.user-website .site-nav-v2 .site-logo .responsive-image img{display:block;width:120px!important;height:120px!important;max-width:120px!important;max-height:120px!important;object-fit:contain;object-position:center;border-radius:50%}
+.user-website .site-footer-v2 img.footer2-logo{width:96px!important;height:96px!important;max-height:96px!important;object-fit:contain;border-radius:50%}
+@media(max-width:1179px){
+ .user-website .site-nav-v2 .nav2-inner{min-height:110px!important}
+ .user-website .site-nav-v2 .site-logo{padding:4px 0}
+ .user-website .site-nav-v2 .site-logo .responsive-image img{width:96px!important;height:96px!important;max-width:96px!important;max-height:96px!important}
+}
