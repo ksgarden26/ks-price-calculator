@@ -90,3 +90,12 @@
     }));
   });
 })();
+
+/* Christmas branding: keep the same logo throughout the site. */
+(() => {
+ const src='/assets/christmas-logo.svg';
+ document.querySelectorAll('.site-logo img, img.footer2-logo').forEach(img => {
+   img.removeAttribute('srcset');img.removeAttribute('sizes');img.src=src;
+   img.alt='KS Garden Services Christmas logo';
+ });
+})();
