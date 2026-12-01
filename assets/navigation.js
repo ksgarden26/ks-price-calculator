@@ -28,7 +28,7 @@
       <h2 id="ks-intake-title">Looking for a regular gardener in 2027?</h2>
       <p>KS Garden Services is taking enquiries for regular garden maintenance in Newton-le-Willows and selected surrounding areas.</p>
       <div class="ks-intake-actions">
-        <a class="ks-intake-primary" href="/prices/">Yes — get an estimated price</a>
+        <a class="ks-intake-primary" href="/prices/">Yes — request a free quote</a>
         <button class="ks-intake-secondary" type="button">Not right now</button>
       </div>
     </section>
@@ -50,4 +50,17 @@
     popup.classList.add('is-open');
     popup.setAttribute('aria-hidden','false');
   }, 2200);
+})();
+
+/* Retired news hub: remove navigation and footer entries on older site pages. */
+(() => {
+  document.querySelectorAll('a[href]').forEach(a => {
+    const href = a.getAttribute('href');
+    if (/^\/(?:garden-new-advice|news)\/?$/.test(href)) {
+      const item = a.closest('.nav2-link, li');
+      if (item) item.remove(); else a.remove();
+    } else if (href === '/prices/' && a.textContent.trim() === 'Prices') {
+      a.textContent = 'Free Quote';
+    }
+  });
 })();
