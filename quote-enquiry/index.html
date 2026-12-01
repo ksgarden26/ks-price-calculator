@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#245b36">
+<meta name="description" content="Request a free, no-obligation garden services quote in Newton-le-Willows and surrounding areas.">
+<title>Request a Free Quote | KS Garden Services</title>
+<style>
+:root{--green:#245b36;--deep:#173d25;--pale:#f3f7f3;--line:#d8e2d9;--text:#24372a}
+*{box-sizing:border-box}body{margin:0;background:#fff;color:var(--text);font:16px/1.55 Arial,sans-serif}main{max-width:760px;margin:auto;padding:24px 14px 32px}h1{font-size:clamp(28px,5vw,38px);line-height:1.18;margin:0 0 10px;color:var(--deep)}h2{font-size:20px;color:var(--deep);margin:0 0 14px}.hero{text-align:center;padding:14px 8px 20px}.hero p{max-width:570px;margin:10px auto;color:#495b4e}.eyebrow{font-weight:bold;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--green)}.trust{font-size:14px;font-weight:bold;color:var(--green)}.card{border:1px solid var(--line);border-radius:16px;padding:22px;margin:0 0 16px;box-shadow:0 4px 16px #0000000d}.grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}.full{grid-column:1/-1}label{display:block;color:var(--deep);font-size:14px;font-weight:bold;margin-bottom:5px}input,select,textarea{width:100%;font:inherit;border:1px solid #a9bcae;border-radius:9px;padding:11px 12px;min-height:46px;background:white;color:var(--text)}textarea{min-height:95px;resize:vertical}button,a.cta{display:block;width:100%;padding:14px 12px;border-radius:10px;font:inherit;font-weight:bold;text-align:center;cursor:pointer;text-decoration:none}button{border:0}.primary{background:var(--green);color:#fff}.primary:hover{background:var(--deep)}.secondary{background:white;color:var(--green);border:1px solid var(--green);margin-top:10px}.hint{font-size:13px;color:#526155;margin:8px 0 0}.pricing{background:var(--pale);border-radius:12px;padding:15px;margin-bottom:16px;font-size:14px}.pricing strong{color:var(--deep)}.status{color:#86532d;font-size:14px}.privacy{font-size:12px;color:#526155}.contacts{text-align:center;font-size:14px}.contacts a{color:var(--deep)}:focus-visible{outline:3px solid #91bc9c;outline-offset:3px}@media(max-width:560px){main{padding:15px 9px 24px}.card{padding:16px}.grid{grid-template-columns:1fr}.hero{padding:8px 5px 17px}}
+</style>
+</head>
+<body>
+<main>
+<header class="hero">
+<div class="eyebrow">KS Garden Services</div>
+<h1>Your Garden. Our Expertise.</h1>
+<p>Professional, reliable garden maintenance tailored to your garden and your requirements. Tell me what you need and I'll come back to you personally with a quotation or arrange an assessment.</p>
+<div class="trust">Free, no-obligation quotes &middot; Local independent business</div>
+</header>
+<div class="pricing"><strong>Grass cutting &amp; edging from £25.</strong> Regular maintenance and other garden services are individually quoted according to the work required. All final prices are agreed before work begins.</div>
+<section class="card" aria-labelledby="quoteHeading">
+<h2 id="quoteHeading">Request a free quote</h2>
+<form id="quote">
+<div class="grid">
+<div><label for="name">Your name *</label><input id="name" name="name" autocomplete="name" maxlength="90" required></div>
+<div><label for="postcode">Garden postcode *</label><input id="postcode" name="postcode" autocomplete="postal-code" maxlength="9" placeholder="e.g. WA12 0AT" required></div>
+<div><label for="service">What can I help with? *</label><select id="service" name="service" required><option value="">Choose a service</option><option>Regular garden maintenance</option><option>Lawn mowing &amp; edging</option><option>Hedge trimming</option><option>Pruning, weeding &amp; borders</option><option>Garden tidy-up / clearance</option><option>Lawn care / scarifying</option><option>Leaf clearance</option><option>Pressure washing</option><option>Gutter clearing</option><option>Multiple services / other</option></select></div>
+<div><label for="frequency">How often?</label><select id="frequency" name="frequency"><option>Not sure yet</option><option>One-off visit</option><option>Weekly</option><option>Fortnightly</option><option>Every 3 weeks</option><option>Monthly</option></select></div>
+<div class="full"><label for="details">Anything else? (optional)</label><textarea id="details" name="details" maxlength="1000" placeholder="Tell me a little about your garden or the work you need."></textarea></div>
+</div>
+<p class="hint">Photos are welcome but optional. You can attach them to your WhatsApp message or email before sending.</p>
+<p><strong>Choose how to send your enquiry:</strong></p>
+<button class="primary" type="submit">Request a Quote via WhatsApp</button>
+<button class="secondary" id="emailButton" type="button">Request a Quote via Email</button>
+<p class="hint">Your messaging app will open with your details ready. Tap Send to complete your enquiry.</p>
+<p id="status" class="status" role="status" aria-live="polite"></p>
+<noscript><p>Please contact us directly using the WhatsApp or email links below.</p></noscript>
+<p class="privacy">Your form details are not stored by this page; they are shared with KS Garden Services only through the messaging service you choose. No booking is confirmed until agreed with you.</p>
+</form>
+</section>
+<div class="contacts">
+<p>Prefer to get in touch directly?</p>
+<a href="https://wa.me/447715559170" target="_blank" rel="noopener">WhatsApp</a> &middot; <a href="tel:+447715559170">07715 559 170</a> &middot; <a href="mailto:info@ksgardenservices.co.uk">Email us</a>
+<p class="hint">Newton-le-Willows and selected surrounding areas.</p>
+</div>
+</main>
+<script>
+(function(){
+"use strict";
+const form=document.getElementById("quote"),status=document.getElementById("status"),post=document.getElementById("postcode");
+function value(id){return document.getElementById(id).value.trim();}
+function message(){
+ status.textContent="";
+ if(!form.reportValidity())return null;
+ if(!value("name")){status.textContent="Please enter your name.";document.getElementById("name").focus();return null;}
+ const postcode=value("postcode").toUpperCase().replace(/\s+/g,"");
+ if(!/^[A-Z]{1,2}\d[A-Z\d]?\d[A-Z]{2}$/.test(postcode)){status.textContent="Please enter a valid UK postcode.";post.focus();return null;}
+ const formatted=postcode.slice(0,-3)+" "+postcode.slice(-3);
+ return ["Hi Karl, I'd like a free, no-obligation quote please.","","Name: "+value("name"),"Postcode: "+formatted,"Service: "+value("service"),"Frequency: "+value("frequency"),"Details: "+(value("details")||"To be discussed")].join("\n");
+}
+form.addEventListener("submit",function(e){
+ e.preventDefault();const msg=message();if(!msg)return;
+ const link=document.createElement("a");link.href="https://wa.me/447715559170?text="+encodeURIComponent(msg);link.target="_blank";link.rel="noopener";document.body.appendChild(link);link.click();link.remove();
+ status.textContent="WhatsApp should open. Please tap Send to complete your enquiry.";
+});
+document.getElementById("emailButton").addEventListener("click",function(){
+ const msg=message();if(!msg)return;
+ const link=document.createElement("a");link.href="mailto:info@ksgardenservices.co.uk?subject="+encodeURIComponent("Free quote enquiry - KS Garden Services")+"&body="+encodeURIComponent(msg);link.target="_top";document.body.appendChild(link);link.click();link.remove();
+ status.textContent="Your email app should open. Please send the email to complete your enquiry.";
+});
+})();
+</script>
+</body>
+</html>
