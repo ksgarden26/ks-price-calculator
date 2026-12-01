@@ -5,54 +5,14 @@
 <meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><meta content="telephone=no" name="format-detection"/><meta content="1717177-20261005-125438" data-hid="app-version" name="app-version"/><meta content="Reliable garden maintenance in Newton-le-Willows, including lawn mowing, hedge cutting, border care, seasonal tidy-ups and lawn treatments." data-hid="description" name="description"/><meta content="https://firebasestorage.googleapis.com/v0/b/websitesforfree-73cd4.appspot.com/o/JcTCdgnwMehjDmlTCUZR2QnxEEN2%2FAK42dCIXckNNo2wSkfvJ%2F8210059718094-idctgfc16qsmd4pgqvdp-Copy-of-KS-Garden-Maintenance-Ltd_1200x10000.webp?alt=media&amp;token=471d59e8-067d-4a39-ba70-bcb431d999d0" data-hid="og:image" property="og:image"/><meta content="KS Garden Services " data-hid="og:title" property="og:title"/><title>KS Garden Services - Home</title><link href="/assets/original/6da394e679e33f83f264.jpeg" rel="icon" type="image/x-icon"/><link data-hid="canonical" href="https://ksgardenservices.co.uk" rel="canonical"/><script data-hid="ld-localbusiness" type="application/ld+json">{"@context":"https://schema.org","@type":"LocalBusiness","@id":"https://ksgardenservices.co.uk/#business","name":"KS Garden Services ","url":"https://ksgardenservices.co.uk","telephone":"07715 559 170","email":"info@ksgardenservices.co.uk","image":"https://firebasestorage.googleapis.com/v0/b/websitesforfree-73cd4.appspot.com/o/JcTCdgnwMehjDmlTCUZR2QnxEEN2%2FAK42dCIXckNNo2wSkfvJ%2F8210059718094-idctgfc16qsmd4pgqvdp-Copy-of-KS-Garden-Maintenance-Ltd_1200x10000.webp?alt=media&token=471d59e8-067d-4a39-ba70-bcb431d999d0"}</script><link href="/assets/layout-85af74637cb5.css" rel="stylesheet"/>
 <link href="/assets/migration.css" rel="stylesheet"/><script defer="True" src="/assets/navigation.js"></script>
 <style>
-/* KS seasonal homepage effect — subtle autumn leaves */
+/* Christmas homepage effect — snowy garden and falling snow */
 .ksh-hero-bg{position:relative;overflow:hidden}
 .ksh-hero-overlay{position:relative;z-index:2}
-.ks-autumn-leaves{
-  position:absolute;
-  inset:0;
-  z-index:1;
-  overflow:hidden;
-  pointer-events:none;
-}
-.ks-autumn-leaves span{
-  position:absolute;
-  left:var(--x);
-  top:-12%;
-  display:block;
-  font-size:clamp(18px,2.2vw,30px);
-  opacity:0;
-  filter:drop-shadow(0 2px 2px rgba(0,0,0,.12));
-  transform:scale(var(--s));
-  animation:ksLeafFall var(--t) linear var(--d) infinite;
-  will-change:transform,opacity;
-}
-@keyframes ksLeafFall{
-  0%{
-    transform:translate3d(0,-12vh,0) rotate(0deg) scale(var(--s));
-    opacity:0;
-  }
-  8%{opacity:.72}
-  30%{
-    transform:translate3d(28px,28vh,0) rotate(95deg) scale(var(--s));
-  }
-  58%{
-    transform:translate3d(-24px,61vh,0) rotate(210deg) scale(var(--s));
-    opacity:.62;
-  }
-  88%{opacity:.5}
-  100%{
-    transform:translate3d(22px,112vh,0) rotate(390deg) scale(var(--s));
-    opacity:0;
-  }
-}
-@media (max-width:600px){
-  .ks-autumn-leaves span{font-size:19px}
-  .ks-autumn-leaves span:nth-child(even){display:none}
-}
-@media (prefers-reduced-motion:reduce){
-  .ks-autumn-leaves{display:none}
-}
+.ks-christmas-scene{position:absolute;inset:0;z-index:1;overflow:hidden;pointer-events:none;background:url('/assets/christmas-scene.svg') center center/cover no-repeat}
+.ks-christmas-scene span{position:absolute;left:var(--x);top:-8%;color:#fff;font-size:clamp(12px,1.8vw,24px);line-height:1;opacity:.8;text-shadow:0 0 5px #cfe8ff;animation:ksSnowFall var(--t) linear var(--d) infinite;will-change:transform,opacity}
+@keyframes ksSnowFall{0%{transform:translate3d(0,-5vh,0) rotate(0deg) scale(var(--s));opacity:0}10%{opacity:.9}45%{transform:translate3d(18px,45vh,0) rotate(65deg) scale(var(--s));opacity:.75}100%{transform:translate3d(-12px,112vh,0) rotate(130deg) scale(var(--s));opacity:0}}
+@media(max-width:600px){.ks-christmas-scene{background-position:65% center}.ks-christmas-scene span:nth-child(even){display:none}}
+@media(prefers-reduced-motion:reduce){.ks-christmas-scene span{animation:none;display:none}}
 </style>
 </head>
 <body>
@@ -94,7 +54,7 @@
     .is-desktop .site-nav-v2 .nav2-phone { background: transparent !important; color: #050505 !important; padding: 0; border-radius: 0; }
     .is-tablet .site-nav-v2 .nav2-phone .sprite,
     .is-desktop .site-nav-v2 .nav2-phone .sprite { fill: #2d4433 !important; width: 24px !important; height: 24px !important; }
-  </style> <div class="nav2-inner"><div class="site-logo"><div class="dynamic-link"> <a aria-current="page" class="link nuxt-link-exact-active nuxt-link-active" href="/"><div class="responsive-image"> <img alt="KS Garden Services  logo" decoding="async" fetchpriority="auto" height="390" loading="lazy" sizes="100vw" src="/assets/original/79a21f9ac67e3b9083e8.webp" srcset="/assets/original/671ad9c537ad33e1e383.webp 400w, /assets/original/79a21f9ac67e3b9083e8.webp 1200w, /assets/original/a896b9a6f8cb799e60e0.webp 2000w" width="392"/> </div></a> </div></div> <div aria-controls="site-navigation" aria-expanded="false" aria-label="Open navigation" class="nav2-burger" role="button" tabindex="0"><svg class="sprite"><use xlink:href="/assets/original/949658326d9f08e9463b.svg#bars"></use></svg></div> <div class="nav2-menu" id="site-navigation"><div aria-expanded="false" aria-label="Close navigation" class="nav2-closer" role="button" tabindex="0"><svg class="sprite"><use xlink:href="/assets/original/949658326d9f08e9463b.svg#cross"></use></svg></div> <div class="nav2-links"><div class="nav2-link link-active"><div class="dynamic-link"><a class="link" href="/" aria-current="page">Home</a></div></div><div class="nav2-link"><div class="dynamic-link"><a class="link" href="/services/">Our Services</a></div></div><div class="nav2-link"><div class="dynamic-link"><a class="link" href="/plans/">Maintenance Plans</a></div></div><div class="nav2-link"><div class="dynamic-link"><a class="link" href="/gallery/">Gallery</a></div></div><div class="nav2-link"><div class="dynamic-link"><a class="link" href="/reviews/">Customer Reviews</a></div></div><div class="nav2-link"><div class="dynamic-link"><a class="link" href="/about-me/">About Me</a></div></div><div class="nav2-link"><div class="dynamic-link"><a class="link" href="/contact/">Contact</a></div></div></div> <a class="nav2-cta ks-nav-quote" href="/prices/">Request a Free Quote</a> </div> <a class="nav2-mobile-phone" href="tel:07715 559 170"><svg class="sprite"><use xlink:href="/assets/original/949658326d9f08e9463b.svg#phone-filled"></use></svg></a> </div></nav></div> <div><div><div class="site-section js-animate" data-section-id="section-1790459217165-ci7dpdznt"><div> </div> <div class="preview-container"><div class="page-section section-customcode" style="background:#fff;"><div class="container"><div class="section-customcode-layout1"><div><div>
+  </style> <div class="nav2-inner"><div class="site-logo"><div class="dynamic-link"> <a aria-current="page" class="link nuxt-link-exact-active nuxt-link-active" href="/"><div class="responsive-image"> <img alt="KS Garden Services Christmas logo" width="128" height="128" src="/assets/christmas-logo.svg"/> </div></a> </div></div> <div aria-controls="site-navigation" aria-expanded="false" aria-label="Open navigation" class="nav2-burger" role="button" tabindex="0"><svg class="sprite"><use xlink:href="/assets/original/949658326d9f08e9463b.svg#bars"></use></svg></div> <div class="nav2-menu" id="site-navigation"><div aria-expanded="false" aria-label="Close navigation" class="nav2-closer" role="button" tabindex="0"><svg class="sprite"><use xlink:href="/assets/original/949658326d9f08e9463b.svg#cross"></use></svg></div> <div class="nav2-links"><div class="nav2-link link-active"><div class="dynamic-link"><a class="link" href="/" aria-current="page">Home</a></div></div><div class="nav2-link"><div class="dynamic-link"><a class="link" href="/services/">Our Services</a></div></div><div class="nav2-link"><div class="dynamic-link"><a class="link" href="/plans/">Maintenance Plans</a></div></div><div class="nav2-link"><div class="dynamic-link"><a class="link" href="/gallery/">Gallery</a></div></div><div class="nav2-link"><div class="dynamic-link"><a class="link" href="/reviews/">Customer Reviews</a></div></div><div class="nav2-link"><div class="dynamic-link"><a class="link" href="/about-me/">About Me</a></div></div><div class="nav2-link"><div class="dynamic-link"><a class="link" href="/contact/">Contact</a></div></div></div> <a class="nav2-cta ks-nav-quote" href="/prices/">Request a Free Quote</a> </div> <a class="nav2-mobile-phone" href="tel:07715 559 170"><svg class="sprite"><use xlink:href="/assets/original/949658326d9f08e9463b.svg#phone-filled"></use></svg></a> </div></nav></div> <div><div><div class="site-section js-animate" data-section-id="section-1790459217165-ci7dpdznt"><div> </div> <div class="preview-container"><div class="page-section section-customcode" style="background:#fff;"><div class="container"><div class="section-customcode-layout1"><div><div>
 <style>
 
 #ks-wa-toggle {
@@ -452,16 +412,34 @@
 </div>
 </div></div></div></div></div></div></div> </div><div class="site-section js-animate" data-section-id="section-1790886837893-ivzt994vv"> <div class="preview-container"><div class="page-section section-customcode" style="background:#fff;"><div class="container"><div class="section-customcode-layout1"><div><div><section class="ksh-home">
 <div class="ksh-hero-bg">
-<div class="ks-autumn-leaves" aria-hidden="true">
-  <span style="--x:6%;--d:0s;--t:13s;--s:.85">🍂</span>
-  <span style="--x:15%;--d:3s;--t:16s;--s:1.05">🍁</span>
-  <span style="--x:27%;--d:6s;--t:14s;--s:.72">🍂</span>
-  <span style="--x:39%;--d:1.5s;--t:18s;--s:1.12">🍁</span>
-  <span style="--x:52%;--d:8s;--t:15s;--s:.82">🍂</span>
-  <span style="--x:64%;--d:4.5s;--t:17s;--s:.95">🍁</span>
-  <span style="--x:76%;--d:10s;--t:14.5s;--s:.7">🍂</span>
-  <span style="--x:87%;--d:2.5s;--t:19s;--s:1.08">🍁</span>
-  <span style="--x:95%;--d:7s;--t:16.5s;--s:.8">🍂</span>
+<div class="ks-christmas-scene" aria-hidden="true">
+<span style="--x:4%;--d:-0s;--t:12s;--s:0.55">❄</span>
+<span style="--x:41%;--d:-7s;--t:15s;--s:0.8">•</span>
+<span style="--x:78%;--d:-14s;--t:18s;--s:1.05">❅</span>
+<span style="--x:15%;--d:-4s;--t:21s;--s:0.7">❄</span>
+<span style="--x:52%;--d:-11s;--t:14s;--s:0.55">•</span>
+<span style="--x:89%;--d:-1s;--t:17s;--s:0.8">❅</span>
+<span style="--x:26%;--d:-8s;--t:20s;--s:1.05">❄</span>
+<span style="--x:63%;--d:-15s;--t:13s;--s:0.7">•</span>
+<span style="--x:0%;--d:-5s;--t:16s;--s:0.55">❅</span>
+<span style="--x:37%;--d:-12s;--t:19s;--s:0.8">❄</span>
+<span style="--x:74%;--d:-2s;--t:12s;--s:1.05">•</span>
+<span style="--x:11%;--d:-9s;--t:15s;--s:0.7">❅</span>
+<span style="--x:48%;--d:-16s;--t:18s;--s:0.55">❄</span>
+<span style="--x:85%;--d:-6s;--t:21s;--s:0.8">•</span>
+<span style="--x:22%;--d:-13s;--t:14s;--s:1.05">❅</span>
+<span style="--x:59%;--d:-3s;--t:17s;--s:0.7">❄</span>
+<span style="--x:96%;--d:-10s;--t:20s;--s:0.55">•</span>
+<span style="--x:33%;--d:-0s;--t:13s;--s:0.8">❅</span>
+<span style="--x:70%;--d:-7s;--t:16s;--s:1.05">❄</span>
+<span style="--x:7%;--d:-14s;--t:19s;--s:0.7">•</span>
+<span style="--x:44%;--d:-4s;--t:12s;--s:0.55">❅</span>
+<span style="--x:81%;--d:-11s;--t:15s;--s:0.8">❄</span>
+<span style="--x:18%;--d:-1s;--t:18s;--s:1.05">•</span>
+<span style="--x:55%;--d:-8s;--t:21s;--s:0.7">❅</span>
+<span style="--x:92%;--d:-15s;--t:14s;--s:0.55">❄</span>
+<span style="--x:29%;--d:-5s;--t:17s;--s:0.8">•</span>
+<span style="--x:66%;--d:-12s;--t:20s;--s:1.05">❅</span>
 </div>
 <div class="ksh-hero-overlay">
 <div class="ksh-hero-copy">
@@ -2015,6 +1993,6 @@
 
 }
 
-</style></div></div></div></div></div></div> </div></div></div> <div class="preview-container"><footer class="site-footer-v2"><div class="footer2-inner"><div class="footer2-cols"><div class="footer2-brand"><img alt="KS Garden Services " class="footer2-logo" src="/assets/original/671ad9c537ad33e1e383.webp"/> <div class="footer2-tagline"><p>Keeping Gardens Looking Their Best.</p></div></div> <div class="footer2-col"><h5 class="footer2-heading">Explore</h5> <ul><li><div class="dynamic-link"><a class="link" href="/">Home</a></div></li><li><div class="dynamic-link"><a class="link" href="/services/">Our Services</a></div></li><li><div class="dynamic-link"><a class="link" href="/plans/">Maintenance Plans</a></div></li><li><div class="dynamic-link"><a class="link" href="/gallery/">Gallery</a></div></li><li><div class="dynamic-link"><a class="link" href="/reviews/">Customer Reviews</a></div></li><li><div class="dynamic-link"><a class="link" href="/about-me/">About Me</a></div></li><li><div class="dynamic-link"><a class="link" href="/contact/">Contact</a></div></li><li><div class="dynamic-link"><a class="link" href="/prices/">Free Quote</a></div></li><li><div class="dynamic-link"><a class="link" href="/areas/">Areas Covered</a></div></li><li><div class="dynamic-link"><a class="link" href="/faqs/">FAQs</a></div></li><li><div class="dynamic-link"><a class="link" href="/gift-vouchers/">Gift Vouchers</a></div></li><li><div class="dynamic-link"><a class="link" href="/property-landlord-services/">Property &amp; Landlord Services</a></div></li></ul></div> <div class="footer2-col footer2-contact"><h5 class="footer2-heading">Get in touch</h5> <ul><li><a href="tel:07715 559 170"><iconify-icon height="15" icon="lucide:phone" width="15"></iconify-icon><span>07715 559 170</span></a></li> <li><a href="mailto:info@ksgardenservices.co.uk"><iconify-icon height="15" icon="lucide:mail" width="15"></iconify-icon><span>info@ksgardenservices.co.uk</span></a></li> </ul></div></div> <div class="footer2-bar"><p>© 2026 KS Garden Services . All rights reserved.</p> <div class="footer2-bar-links"><div class="dynamic-link"> <a class="link" href="/terms-and-conditions/">Terms and Conditions </a> </div><div class="dynamic-link"> <a class="link" href="/privacy-policy/">Privacy Policy</a> </div></div></div></div></footer> </div></div> </div></div></div></div></div></div>
+</style></div></div></div></div></div></div> </div></div></div> <div class="preview-container"><footer class="site-footer-v2"><div class="footer2-inner"><div class="footer2-cols"><div class="footer2-brand"><img alt="KS Garden Services Christmas logo" class="footer2-logo" src="/assets/christmas-logo.svg"/> <div class="footer2-tagline"><p>Keeping Gardens Looking Their Best.</p></div></div> <div class="footer2-col"><h5 class="footer2-heading">Explore</h5> <ul><li><div class="dynamic-link"><a class="link" href="/">Home</a></div></li><li><div class="dynamic-link"><a class="link" href="/services/">Our Services</a></div></li><li><div class="dynamic-link"><a class="link" href="/plans/">Maintenance Plans</a></div></li><li><div class="dynamic-link"><a class="link" href="/gallery/">Gallery</a></div></li><li><div class="dynamic-link"><a class="link" href="/reviews/">Customer Reviews</a></div></li><li><div class="dynamic-link"><a class="link" href="/about-me/">About Me</a></div></li><li><div class="dynamic-link"><a class="link" href="/contact/">Contact</a></div></li><li><div class="dynamic-link"><a class="link" href="/prices/">Free Quote</a></div></li><li><div class="dynamic-link"><a class="link" href="/areas/">Areas Covered</a></div></li><li><div class="dynamic-link"><a class="link" href="/faqs/">FAQs</a></div></li><li><div class="dynamic-link"><a class="link" href="/gift-vouchers/">Gift Vouchers</a></div></li><li><div class="dynamic-link"><a class="link" href="/property-landlord-services/">Property &amp; Landlord Services</a></div></li></ul></div> <div class="footer2-col footer2-contact"><h5 class="footer2-heading">Get in touch</h5> <ul><li><a href="tel:07715 559 170"><iconify-icon height="15" icon="lucide:phone" width="15"></iconify-icon><span>07715 559 170</span></a></li> <li><a href="mailto:info@ksgardenservices.co.uk"><iconify-icon height="15" icon="lucide:mail" width="15"></iconify-icon><span>info@ksgardenservices.co.uk</span></a></li> </ul></div></div> <div class="footer2-bar"><p>© 2026 KS Garden Services . All rights reserved.</p> <div class="footer2-bar-links"><div class="dynamic-link"> <a class="link" href="/terms-and-conditions/">Terms and Conditions </a> </div><div class="dynamic-link"> <a class="link" href="/privacy-policy/">Privacy Policy</a> </div></div></div></div></footer> </div></div> </div></div></div></div></div></div>
 </body>
 </html>
