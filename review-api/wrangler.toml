@@ -7,7 +7,7 @@ workers_dev = true
 [[d1_databases]]
 binding = "DB"
 database_name = "ks-reviews"
-database_id = "REPLACE_WITH_REAL_D1_DATABASE_ID"
+database_id = "64cf8398-846a-4ab3-87dd-e025521e8e22"
 
 # Set these after verifying the exact live admin-page URL.
 [vars]
