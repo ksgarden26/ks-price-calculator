@@ -13,7 +13,7 @@ database_id = "64cf8398-846a-4ab3-87dd-e025521e8e22"
 [vars]
 NOTIFY_TO_EMAIL = "info@ksgardenservices.co.uk"
 REVIEW_FROM_EMAIL = "KS Garden Services <reviews@ksgardenservices.co.uk>"
-REVIEW_ADMIN_URL = "https://ksgardenservices.co.uk/review-admin.html"
+REVIEW_ADMIN_URL = "https://ksgardenservices.co.uk/admin/reviews/"
 
 # Enable after creating the R2 bucket named ks-garden-photos.
 # [[r2_buckets]]
