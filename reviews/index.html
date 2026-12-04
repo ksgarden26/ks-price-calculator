@@ -50,7 +50,7 @@
 <p>Genuine feedback from customers of KS Garden Services.</p>
 <a class="ksrf-review-jump" href="#leave-a-review">★ Leave your own review ↓</a>
 </div>
-<div class="ks-marquee">
+<div id="ksrf-live-reviews" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px;padding:0 20px 20px" hidden></div><div class="ks-marquee">
 <div class="ks-marquee-track">
 <div class="ks-card">
 <div class="ks-stars">★★★★★</div>
@@ -210,11 +210,11 @@
       <strong>Thank you for taking the time to leave a review!</strong>
       <p>I've received your feedback for review. It won't appear publicly unless you've given permission.</p>
     </div>
-    <form id="ksrf-form" action="https://formsubmit.co/info@ksgardenservices.co.uk" method="POST" class="ksrf-form">
-      <input type="hidden" name="_subject" value="New KS Garden Services website review">
-      <input type="hidden" name="_template" value="table">
-      <input type="hidden" name="_next" value="https://www.ksgardenservices.co.uk/reviews/?submitted=1#leave-a-review">
-      <input type="hidden" name="_url" value="https://www.ksgardenservices.co.uk/reviews/#leave-a-review">
+    <form id="ksrf-form" action="/api/reviews" method="POST" class="ksrf-form">
+
+
+
+
       <div class="ksrf-trap" aria-hidden="true"><label>Leave this empty<input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></div>
       <fieldset class="ksrf-rating">
         <legend>How would you rate your experience? <span class="ksrf-required">*</span></legend>
@@ -231,7 +231,7 @@
       <div class="ksrf-grid">
         <div class="ksrf-field">
           <label for="ksrf-name">Your name <span class="ksrf-required">*</span></label>
-          <input id="ksrf-name" name="Customer name" type="text" autocomplete="name" maxlength="100" required placeholder="e.g. Sarah">
+          <input id="ksrf-name" name="Customer name" type="text" autocomplete="name" maxlength="80" required placeholder="e.g. Sarah">
         </div>
         <div class="ksrf-field">
           <label for="ksrf-town">Town or area <span class="ksrf-optional">(optional)</span></label>
@@ -263,7 +263,7 @@
       <div class="ksrf-field">
         <label for="ksrf-feedback">How did I do? <span class="ksrf-required">*</span></label>
         <p class="ksrf-hint">You could mention quality of work, communication, reliability or tidiness.</p>
-        <textarea id="ksrf-feedback" name="Customer review" rows="5" maxlength="2500" minlength="10" required placeholder="Tell me about your experience..."></textarea>
+        <textarea id="ksrf-feedback" name="Customer review" rows="5" maxlength="2000" minlength="10" required placeholder="Tell me about your experience..."></textarea>
       </div>
       <div class="ksrf-field">
         <label for="ksrf-improve">Anything I could do better? <span class="ksrf-optional">(optional)</span></label>
@@ -275,12 +275,12 @@
       </div>
       <fieldset class="ksrf-publication">
         <legend>Can I share your review on my website? <span class="ksrf-required">*</span></legend>
-        <p class="ksrf-hint">I may publish your review using only your first name and town. Your email and improvement suggestions will never be shown publicly.</p>
+        <p class="ksrf-hint">If you choose yes, your rating and review will be published using only your first name and town. Your email and improvement suggestions will never be shown publicly.</p>
         <label><input type="radio" name="Permission to publish review" value="Yes - first name and town only" required> Yes, you can share my review</label>
         <label><input type="radio" name="Permission to publish review" value="No - private feedback only" required> No, please keep it private</label>
       </fieldset>
-      <button class="ksrf-submit" type="submit">Submit my review <span aria-hidden="true">→</span></button>
-      <p class="ksrf-fine">Your feedback is emailed securely for manual review and is not automatically posted. The form is processed by FormSubmit; please see the <a href="/privacy-policy/">privacy policy</a>. On first use, KS Garden Services must activate its receiving address.</p>
+      <p id="ksrf-error" role="alert" hidden style="color:#a12323"></p><button class="ksrf-submit" type="submit" disabled>Submit my review <span aria-hidden="true">→</span></button>
+      <p class="ksrf-fine">Your feedback is saved securely. Only reviews with permission are published; private feedback is available only to the owner. Please see the <a href="/privacy-policy/">privacy policy</a>.</p>
     </form>
   </div>
 </section>
@@ -331,10 +331,43 @@
   var desc={'1 star':'1 of 5 · Poor','2 stars':'2 of 5 · Fair','3 stars':'3 of 5 · Good','4 stars':'4 of 5 · Very good','5 stars':'5 of 5 · Excellent'};
   var ratingText=document.getElementById('ksrf-rating-text');
   inputs.forEach(function(input){input.addEventListener('change',function(){ratingText.textContent=desc[input.value] || input.value;});});
-  if(new URLSearchParams(location.search).get('submitted')==='1'){
-    var notice=document.getElementById('ksrf-success');
-    if(notice){notice.hidden=false;document.getElementById('ksrf-form').hidden=true;}
+  var form=document.getElementById('ksrf-form'), button=form.querySelector('button[type="submit"]'), error=document.getElementById('ksrf-error'), notice=document.getElementById('ksrf-success');
+  var list=document.getElementById('ksrf-live-reviews');
+  function el(tag,cls,value){var e=document.createElement(tag);if(cls)e.className=cls;if(value!==undefined)e.textContent=value;return e;}
+  async function loadReviews(){
+    try{
+      var res=await fetch('/api/reviews',{cache:'no-store'}), data=await res.json();
+      if(!res.ok||!Array.isArray(data.reviews))throw Error('Review service unavailable');
+      list.replaceChildren();
+      data.reviews.forEach(function(r){
+        var rating=Number(r.rating);if(!Number.isInteger(rating)||rating<1||rating>5)return;
+        var card=el('article','ksrf-success');card.style.margin='0';card.style.background='#fff';
+        var stars=el('div','ks-stars','★'.repeat(rating)+'☆'.repeat(5-rating));stars.setAttribute('aria-label',rating+' out of 5 stars');
+        card.append(stars,el('strong','',r.name+(r.town?' — '+r.town:'')),el('p','',r.message));
+        if(r.service)card.append(el('p','ksrf-hint',r.service));
+        if(r.owner_reply){card.append(el('strong','','Response from KS Garden Services'),el('p','',r.owner_reply));}
+        list.append(card);
+      });
+      list.hidden=!list.childElementCount;
+      list.style.display=list.hidden?'none':'grid';
+    }catch(e){list.style.display='none';}
   }
+  form.addEventListener('submit',async function(e){
+    e.preventDefault();error.hidden=true;if(!form.reportValidity())return;
+    var fd=new FormData(form),permission=fd.get('Permission to publish review');
+    var data={name:String(fd.get('Customer name')||'').trim(),town:String(fd.get('Customer town')||'').trim(),rating:parseInt(fd.get('Overall rating'),10),service:fd.get('Service received'),recommend:fd.get('Would recommend'),message:String(fd.get('Customer review')||'').trim(),improve:String(fd.get('Suggestions to improve')||'').trim(),email:String(fd.get('email')||'').trim(),email_opt_in:!!String(fd.get('email')||'').trim(),agreed:permission==='Yes - first name and town only',website:fd.get('_honey')||''};
+    if(!permission||!Number.isInteger(data.rating)||data.name.length<2||data.message.length<10){error.textContent='Please complete all required fields.';error.hidden=false;return;}
+    button.disabled=true;button.textContent='Submitting…';
+    try{
+      var res=await fetch('/api/reviews',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)}), out=await res.json();
+      if(!res.ok||out.success!==true||typeof out.published!=='boolean')throw Error(out.error||'Your review could not be confirmed. Please contact KS Garden Services before retrying.');
+      notice.querySelector('p').textContent=out.published?'Your review has been received and published. Thank you!':'Your feedback has been received and will remain private.';
+      notice.hidden=false;form.reset();ratingText.textContent='Select your rating';form.style.display='none';notice.scrollIntoView({behavior:'smooth',block:'center'});await loadReviews();
+    }catch(err){error.textContent=err.message||'Unable to submit right now. Please try again later.';error.hidden=false;}
+    finally{button.disabled=false;button.textContent='Submit my review →';}
+  });
+  button.disabled=false;
+  loadReviews();
 })();
 </script>
 
