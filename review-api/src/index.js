@@ -69,7 +69,7 @@ async function sendMail(env, {to,subject,htmlBody,replyTo}) {
   return true;
 }
 function publicReview(r) {
-  return {id:r.id,name:r.name,rating:r.rating,message:r.message,created_at:r.created_at,owner_reply:r.owner_reply,replied_at:r.replied_at};
+  return {id:r.id,name:r.name,rating:r.rating,message:r.message,created_at:r.created_at,owner_reply:r.owner_reply,replied_at:r.replied_at,town:r.town||"",service:r.service||""};
 }
 async function handle(request,env) {
   const url=new URL(request.url);
@@ -78,7 +78,8 @@ async function handle(request,env) {
   if(path.startsWith("/api/newsletter/") || path==="/api/admin/newsletter/stats") return handleNewsletter(request,env,userSession);
   if(!env.DB || !env.SESSION_SECRET) return response({error:"Review system not configured."},503);
   if(method==="GET" && path==="/api/reviews") {
-    const result=await env.DB.prepare("SELECT id,name,rating,message,created_at,owner_reply,replied_at FROM reviews ORDER BY created_at DESC LIMIT 150").all();
+    await env.DB.prepare("CREATE TABLE IF NOT EXISTS review_details (id TEXT PRIMARY KEY, public INTEGER NOT NULL DEFAULT 0, town TEXT, service TEXT, recommend TEXT, improve TEXT, public_name TEXT)").run();
+    const result=await env.DB.prepare("SELECT r.id,COALESCE(d.public_name,r.name) AS name,r.rating,r.message,r.created_at,r.owner_reply,r.replied_at,d.town,d.service FROM reviews r LEFT JOIN review_details d ON d.id=r.id WHERE d.public=1 OR d.id IS NULL ORDER BY r.created_at DESC LIMIT 150").all();
     return response({reviews:(result.results||[]).map(publicReview)});
   }
   if(method==="POST" && path==="/api/reviews") {
@@ -89,24 +90,30 @@ async function handle(request,env) {
     const rating=Number(data.rating);
     if(name.length<2||name.length>80||message.length<10||message.length>2000||!Number.isInteger(rating)||rating<1||rating>5||(email&&!isEmail(email)))
       return response({error:"Enter your name, rating and a review of 10–2,000 characters."},400);
-    if(data.agreed!==true) return response({error:"Please confirm your review may be published."},400);
+    if(typeof data.agreed!=="boolean") return response({error:"Please select your publication preference."},400);
+    const town=clean(data.town,100),service=clean(data.service,100),recommend=clean(data.recommend,20),improve=clean(data.improve,1500);
+    if(town.length>100||service.length>100||recommend.length>20||improve.length>1500)return response({error:"Feedback fields are too long."},400);
     const key=await ipKey(request,env), now=Date.now();
     const state=await env.DB.prepare("SELECT last_review_at FROM rate_limits WHERE ip_hash=?").bind(key).first();
     if(state && now-Number(state.last_review_at)<15*60*1000) return response({error:"Please wait 15 minutes before submitting another review."},429);
     const id=crypto.randomUUID();
-    await env.DB.prepare("INSERT INTO reviews (id,name,rating,message,email,email_opt_in) VALUES (?,?,?,?,?,?)")
-      .bind(id,name,rating,message,email||null,email&&data.email_opt_in===true?1:0).run();
+    await env.DB.prepare("CREATE TABLE IF NOT EXISTS review_details (id TEXT PRIMARY KEY, public INTEGER NOT NULL DEFAULT 0, town TEXT, service TEXT, recommend TEXT, improve TEXT, public_name TEXT)").run();
+    const publicName=name.split(/\s+/)[0];
+    await env.DB.batch([
+      env.DB.prepare("INSERT INTO reviews (id,name,rating,message,email,email_opt_in) VALUES (?,?,?,?,?,?)").bind(id,name,rating,message,email||null,email&&data.email_opt_in===true?1:0),
+      env.DB.prepare("INSERT INTO review_details (id,public,town,service,recommend,improve,public_name) VALUES (?,?,?,?,?,?,?)").bind(id,data.agreed?1:0,town,service,recommend,improve,publicName)
+    ]);
     await env.DB.prepare("INSERT INTO rate_limits (ip_hash,last_review_at) VALUES (?,?) ON CONFLICT(ip_hash) DO UPDATE SET last_review_at=excluded.last_review_at")
       .bind(key,now).run();
     const adminLink=env.REVIEW_ADMIN_URL||"https://ksgardenservices.co.uk/review-admin.html";
-    const text="<p>A new <strong>"+rating+"-star</strong> review has been posted to the KS Garden Services website.</p>"+
+    const text="<p>A new <strong>"+rating+"-star</strong> review has been submitted to KS Garden Services.</p>"+
       "<p><strong>Customer:</strong> "+html(name)+"</p><blockquote>"+html(message).replace(/\n/g,"<br>")+"</blockquote>"+
       "<p><a href=\""+html(adminLink)+"\">Open review dashboard to reply</a></p>";
     let notified=false;
     try{notified=await sendMail(env,{to:env.NOTIFY_TO_EMAIL||"info@ksgardenservices.co.uk",subject:"New "+rating+"-star KS Garden Services review",htmlBody:text,replyTo:email||undefined});}
     catch(e){console.error("Notification error",e);}
-    await env.DB.prepare("UPDATE reviews SET notification_sent=? WHERE id=?").bind(notified?1:0,id).run();
-    return response({success:true,id},201);
+    try{await env.DB.prepare("UPDATE reviews SET notification_sent=? WHERE id=?").bind(notified?1:0,id).run();}catch(e){console.error(e);}
+    return response({success:true,id,published:data.agreed},201);
   }
   if(method==="POST" && path==="/api/reviews/admin/login") {
     if(!originAllowed(request)) return response({error:"Invalid request origin."},403);
@@ -127,7 +134,8 @@ async function handle(request,env) {
   if(path.startsWith("/api/reviews/admin")) {
     if(!(await userSession(request,env))) return response({error:"Please sign in."},401);
     if(method==="GET" && path==="/api/reviews/admin") {
-      const result=await env.DB.prepare("SELECT id,name,rating,message,email,email_opt_in,owner_reply,replied_at,created_at,notification_sent FROM reviews ORDER BY created_at DESC LIMIT 250").all();
+      await env.DB.prepare("CREATE TABLE IF NOT EXISTS review_details (id TEXT PRIMARY KEY, public INTEGER NOT NULL DEFAULT 0, town TEXT, service TEXT, recommend TEXT, improve TEXT, public_name TEXT)").run();
+      const result=await env.DB.prepare("SELECT r.*,d.public,d.town,d.service,d.recommend,d.improve FROM reviews r LEFT JOIN review_details d ON d.id=r.id ORDER BY r.created_at DESC LIMIT 250").all();
       return response({reviews:result.results||[]});
     }
     if(method==="POST" && path==="/api/reviews/admin/logout") {
