@@ -8,7 +8,7 @@
 /* Christmas homepage effect — snowy garden and falling snow */
 .ksh-hero-bg{position:relative;overflow:hidden}
 .ksh-hero-overlay{position:relative;z-index:2}
-.ks-christmas-scene{position:absolute;inset:0;z-index:1;overflow:hidden;pointer-events:none;background:url('/assets/christmas-scene.svg') center center/cover no-repeat}
+.ks-christmas-scene{position:absolute;inset:0;z-index:1;overflow:hidden;pointer-events:none;background:linear-gradient(90deg,rgba(12,32,19,.60),rgba(12,32,19,.14)),url('/assets/winter-homepage.jpg') center center/cover no-repeat,url('/assets/christmas-scene.svg') center center/cover no-repeat}
 .ks-christmas-scene span{position:absolute;left:var(--x);top:-8%;color:#fff;font-size:clamp(12px,1.8vw,24px);line-height:1;opacity:.8;text-shadow:0 0 5px #cfe8ff;animation:ksSnowFall var(--t) linear var(--d) infinite;will-change:transform,opacity}
 @keyframes ksSnowFall{0%{transform:translate3d(0,-5vh,0) rotate(0deg) scale(var(--s));opacity:0}10%{opacity:.9}45%{transform:translate3d(18px,45vh,0) rotate(65deg) scale(var(--s));opacity:.75}100%{transform:translate3d(-12px,112vh,0) rotate(130deg) scale(var(--s));opacity:0}}
 @media(max-width:600px){.ks-christmas-scene{background-position:65% center}.ks-christmas-scene span:nth-child(even){display:none}}
