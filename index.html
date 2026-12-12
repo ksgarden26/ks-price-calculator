@@ -15,62 +15,24 @@
 <main>
 <header class="hero">
 <div class="eyebrow">KS Garden Services</div>
-<h1>Your Garden. Our Expertise.</h1>
+<h1>Your Garden. My Expertise.</h1>
 <p>Professional, reliable garden maintenance tailored to your garden and your requirements. Tell me what you need and I'll come back to you personally with a quotation or arrange an assessment.</p>
 <div class="trust">Free, no-obligation quotes &middot; Local independent business</div>
 </header>
 <div class="pricing"><strong>Grass cutting &amp; edging from £25.</strong> Regular maintenance and other garden services are individually quoted according to the work required. All final prices are agreed before work begins.</div>
 <section class="card" aria-labelledby="quoteHeading">
 <h2 id="quoteHeading">Request a free quote</h2>
-<form id="quote">
-<div class="grid">
-<div><label for="name">Your name *</label><input id="name" name="name" autocomplete="name" maxlength="90" required></div>
-<div><label for="postcode">Garden postcode *</label><input id="postcode" name="postcode" autocomplete="postal-code" maxlength="9" placeholder="e.g. WA12 0AT" required></div>
-<div><label for="service">What can I help with? *</label><select id="service" name="service" required><option value="">Choose a service</option><option>Regular garden maintenance</option><option>Lawn mowing &amp; edging</option><option>Hedge trimming</option><option>Pruning, weeding &amp; borders</option><option>Garden tidy-up / clearance</option><option>Lawn care / scarifying</option><option>Leaf clearance</option><option>Pressure washing</option><option>Gutter clearing</option><option>Multiple services / other</option></select></div>
-<div><label for="frequency">How often?</label><select id="frequency" name="frequency"><option>Not sure yet</option><option>One-off visit</option><option>Weekly</option><option>Fortnightly</option><option>Every 3 weeks</option><option>Monthly</option></select></div>
-<div class="full"><label for="details">Anything else? (optional)</label><textarea id="details" name="details" maxlength="1000" placeholder="Tell me a little about your garden or the work you need."></textarea></div>
-</div>
-<p class="hint">Photos are welcome but optional. You can attach them to your WhatsApp message or email before sending.</p>
-<p><strong>Choose how to send your enquiry:</strong></p>
-<button class="primary" type="submit">Request a Quote via WhatsApp</button>
-<button class="secondary" id="emailButton" type="button">Request a Quote via Email</button>
-<p class="hint">Your messaging app will open with your details ready. Tap Send to complete your enquiry.</p>
-<p id="status" class="status" role="status" aria-live="polite"></p>
-<noscript><p>Please contact us directly using the WhatsApp or email links below.</p></noscript>
-<p class="privacy">Your form details are not stored by this page; they are shared with KS Garden Services only through the messaging service you choose. No booking is confirmed until agreed with you.</p>
-</form>
+<p>Complete the form below to request your free quote. You can include photographs of your garden.</p>
+<div id="sortscape-request-form-Lg7i8VvpfZAfr2kgHJn9wvxP"></div><link rel="stylesheet" href="https://app.sortscape.com/embed/sortscape-request-form.css" /><script src="https://app.sortscape.com/embed/sortscape-request-form.js" data-form-url="https://app.sortscape.com/e/r/Lg7i8VvpfZAfr2kgHJn9wvxP"></script>
+<p class="hint">Form not displaying? <a href="https://app.sortscape.com/e/r/Lg7i8VvpfZAfr2kgHJn9wvxP" target="_blank" rel="noopener">Open the quote request form directly.</a></p>
+<p class="privacy">Your enquiry and any uploaded photos are submitted through SortScape to KS Garden Services so I can respond to your request. No booking is confirmed until agreed with you.</p>
 </section>
 <div class="contacts">
 <p>Prefer to get in touch directly?</p>
-<a href="https://wa.me/447715559170" target="_blank" rel="noopener">WhatsApp</a> &middot; <a href="tel:+447715559170">07715 559 170</a> &middot; <a href="mailto:info@ksgardenservices.co.uk">Email us</a>
+<a href="https://wa.me/447715559170" target="_blank" rel="noopener">WhatsApp</a> &middot; <a href="tel:+447715559170">07715 559 170</a> &middot; <a href="mailto:info@ksgardenservices.co.uk">Email me</a>
 <p class="hint">Newton-le-Willows and selected surrounding areas.</p>
 </div>
 </main>
-<script>
-(function(){
-"use strict";
-const form=document.getElementById("quote"),status=document.getElementById("status"),post=document.getElementById("postcode");
-function value(id){return document.getElementById(id).value.trim();}
-function message(){
- status.textContent="";
- if(!form.reportValidity())return null;
- if(!value("name")){status.textContent="Please enter your name.";document.getElementById("name").focus();return null;}
- const postcode=value("postcode").toUpperCase().replace(/\s+/g,"");
- if(!/^[A-Z]{1,2}\d[A-Z\d]?\d[A-Z]{2}$/.test(postcode)){status.textContent="Please enter a valid UK postcode.";post.focus();return null;}
- const formatted=postcode.slice(0,-3)+" "+postcode.slice(-3);
- return ["Hi Karl, I'd like a free, no-obligation quote please.","","Name: "+value("name"),"Postcode: "+formatted,"Service: "+value("service"),"Frequency: "+value("frequency"),"Details: "+(value("details")||"To be discussed")].join("\n");
-}
-form.addEventListener("submit",function(e){
- e.preventDefault();const msg=message();if(!msg)return;
- const link=document.createElement("a");link.href="https://wa.me/447715559170?text="+encodeURIComponent(msg);link.target="_blank";link.rel="noopener";document.body.appendChild(link);link.click();link.remove();
- status.textContent="WhatsApp should open. Please tap Send to complete your enquiry.";
-});
-document.getElementById("emailButton").addEventListener("click",function(){
- const msg=message();if(!msg)return;
- const link=document.createElement("a");link.href="mailto:info@ksgardenservices.co.uk?subject="+encodeURIComponent("Free quote enquiry - KS Garden Services")+"&body="+encodeURIComponent(msg);link.target="_top";document.body.appendChild(link);link.click();link.remove();
- status.textContent="Your email app should open. Please send the email to complete your enquiry.";
-});
-})();
-</script>
+
 </body>
 </html>
