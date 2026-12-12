@@ -23,6 +23,15 @@
 <section class="card" aria-labelledby="quoteHeading">
 <h2 id="quoteHeading">Request a free quote</h2>
 <p>Complete the form below to request your free quote. You can include photographs of your garden.</p>
+<script>
+window.addEventListener('sortscape:request-submitted', function (event) {
+  // The Meta Pixel must be configured separately and enabled only with appropriate consent.
+  if (typeof window.fbq !== 'function') return;
+  const eventId = event.detail && event.detail.eventId;
+  if (!eventId) return;
+  window.fbq('track', 'Lead', {}, { eventID: eventId });
+});
+</script>
 <div id="sortscape-request-form-Lg7i8VvpfZAfr2kgHJn9wvxP"></div><link rel="stylesheet" href="https://app.sortscape.com/embed/sortscape-request-form.css" /><script src="https://app.sortscape.com/embed/sortscape-request-form.js" data-form-url="https://app.sortscape.com/e/r/Lg7i8VvpfZAfr2kgHJn9wvxP"></script>
 <p class="hint">Form not displaying? <a href="https://app.sortscape.com/e/r/Lg7i8VvpfZAfr2kgHJn9wvxP" target="_blank" rel="noopener">Open the quote request form directly.</a></p>
 <p class="privacy">Your enquiry and any uploaded photos are submitted through SortScape to KS Garden Services so I can respond to your request. No booking is confirmed until agreed with you.</p>
