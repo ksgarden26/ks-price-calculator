@@ -26,7 +26,7 @@
       <button class="ks-intake-close" type="button" aria-label="Close">×</button>
       <p class="ks-intake-kicker">2027 bookings</p>
       <h2 id="ks-intake-title">Looking for a regular gardener in 2027?</h2>
-      <p>KS Garden Services is taking enquiries for regular garden maintenance in Newton-le-Willows and selected surrounding areas.</p>
+      <p>I’m taking enquiries for regular garden maintenance in Newton-le-Willows and selected surrounding areas.</p>
       <div class="ks-intake-actions">
         <a class="ks-intake-primary" href="/prices/">Yes — request a free quote</a>
         <button class="ks-intake-secondary" type="button">Not right now</button>
