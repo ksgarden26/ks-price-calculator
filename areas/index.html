@@ -638,8 +638,31 @@
     </p>
 </div>
 <div class="ks-checker-frame">
-<iframe loading="eager" scrolling="no" src="https://ksgarden26.github.io/ks-price-calculator/service-area.html?v=5" title="KS Garden Services postcode checker">
-</iframe>
+<iframe id="ks-postcode-checker" loading="eager" src="/service-area.html?v=6" title="KS Garden Services postcode checker"></iframe>
+<script>
+(function () {
+  const frame = document.getElementById("ks-postcode-checker");
+  const wrapper = frame.parentElement;
+  let observer;
+  function fitChecker() {
+    if (observer) observer.disconnect();
+    const checker = frame.contentDocument && frame.contentDocument.querySelector(".checker");
+    if (!checker) return;
+    function resize() {
+      const height = Math.ceil(checker.getBoundingClientRect().height) + 2 + "px";
+      frame.style.height = height;
+      wrapper.style.height = height;
+    }
+    resize();
+    if ("ResizeObserver" in window) {
+      observer = new ResizeObserver(resize);
+      observer.observe(checker);
+    }
+  }
+  frame.addEventListener("load", fitChecker);
+  fitChecker();
+})();
+</script>
 </div>
 </section>
 <section class="ks-outside">
