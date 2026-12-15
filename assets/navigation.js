@@ -67,7 +67,7 @@
 
 /* Consistent, enquiry-led navigation across the site. */
 (() => {
-  const items = [['/','Home'],['/services/','Our Services'],['/plans/','Maintenance Plans'],['/gallery/','Gallery'],['/reviews/','Customer Reviews'],['/about-me/','About Me'],['/contact/','Contact']];
+  const items = [['/','Home'],['/services/','Services'],['/plans/','Maintenance Plans'],['/gallery/','Gallery'],['/reviews/','Customer Reviews'],['/about-me/','About Me'],['/contact/','Contact']];
   const current = location.pathname.replace(/\/+$/, '') || '/';
   const active = href => (href.replace(/\/+$/, '') || '/') === current;
   document.querySelectorAll('.site-nav-v2 .nav2-links').forEach(menu => {
@@ -84,7 +84,7 @@
     if(active('/prices/'))a.setAttribute('aria-current','page');
   });
   document.querySelectorAll('.site-footer-v2 .footer2-col:not(.footer2-contact) ul').forEach(ul => {
-    const links=[['/','Home'],['/services/','Our Services'],['/plans/','Maintenance Plans'],['/prices/','Free Quote'],['/gallery/','Gallery'],['/reviews/','Customer Reviews'],['/about-me/','About Me'],['/contact/','Contact'],['/areas/','Areas Covered'],['/faqs/','FAQs'],['/gift-vouchers/','Gift Vouchers'],['/property-landlord-services/','Property & Landlord Services']];
+    const links=[['/','Home'],['/services/','Services'],['/plans/','Maintenance Plans'],['/prices/','Free Quote'],['/gallery/','Gallery'],['/reviews/','Customer Reviews'],['/about-me/','About Me'],['/contact/','Contact'],['/areas/','Areas Covered'],['/faqs/','FAQs'],['/gift-vouchers/','Gift Vouchers'],['/property-landlord-services/','Property & Landlord Services']];
     ul.replaceChildren(...links.map(([href,label])=>{
       const li=document.createElement('li'),a=document.createElement('a');a.className='link';a.href=href;a.textContent=label;li.append(a);return li;
     }));
