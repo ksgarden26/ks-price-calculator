@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 
 <head>
 
@@ -135,7 +135,7 @@ button:hover{
   font-weight:bold;
 }
 
-.whatsapp{
+.quote-link{
   display:none;
   width:max-content;
   max-width:100%;
@@ -178,368 +178,105 @@ button:hover{
 
 }
 
+.actions{margin:14px auto 0}
+.actions[hidden]{display:none}
+.actions .quote-link{display:inline-flex;min-height:44px;align-items:center;justify-content:center;margin:0}
+.actions .quote-link[hidden]{display:none}
+.email-link{display:inline-block;margin:7px 10px;color:#28563a;text-underline-offset:3px}
+input:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid #28563a;outline-offset:3px}
 </style>
 
 </head>
 
 
 <body>
-
-
-<div class="checker">
-
-  <span class="label">
-    CHECK YOUR LOCATION
-  </span>
-
-  <h2>
-    Do we cover your postcode?
-  </h2>
-
-  <p class="intro">
-    Enter your postcode below for a quick guide to whether
-    KS Garden Services covers your area.
-  </p>
-
-
-  <div class="form-row">
-
-    <input
-      id="postcode"
-      type="text"
-      placeholder="e.g. WA12 0AT"
-      autocomplete="postal-code"
-      maxlength="8">
-
-    <button
-      type="button"
-      onclick="checkPostcode()">
-      Check postcode
-    </button>
-
+<main class="checker">
+  <span class="label">CHECK YOUR LOCATION</span>
+  <h2>Do I cover your postcode?</h2>
+  <p class="intro">Enter your full postcode for a quick guide to my regular garden maintenance rounds.</p>
+  <form class="form-row" id="postcode-form">
+    <input id="postcode" type="text" aria-label="Full postcode" placeholder="e.g. WA12 0AT" autocomplete="postal-code" autocapitalize="characters" spellcheck="false">
+    <button type="submit">Check postcode</button>
+  </form>
+  <div role="status" aria-live="polite" aria-atomic="true">
+    <div id="result" class="result"></div>
   </div>
-
-
-  <div
-    id="result"
-    class="result">
+  <div id="actions" class="actions" hidden>
+    <a id="quote-link" class="quote-link" href="/prices/" target="_top">Request a quote</a>
+    <a id="email-link" class="email-link" href="mailto:info@ksgardenservices.co.uk">Email Karl</a>
   </div>
-
-
-  <a
-    id="whatsapp"
-    class="whatsapp"
-    href="#"
-    target="_blank"
-    rel="noopener">
-    Confirm Your Area by Email
-  </a>
-
-
-  <p class="note">
-    The email button opens your email app. Review your message and send it to Karl.
-    If it does not open, <a href="https://ksgardenservices.co.uk/contact" target="_top">use our enquiry form</a>.
-  </p>
-
-  <p class="note">
-    This checker is a guide for regular garden maintenance.
-    Coverage can depend on your exact address, the type of work
-    required and current round availability. Larger one-off jobs
-    outside our regular area may still be considered.
-  </p>
-
-</div>
-
-
+  <p class="note">This is a guide, not a booking. I’ll confirm coverage and availability once I have your full address and know what work you need.</p>
+</main>
 <script>
+"use strict";
 
-function cleanPostcode(value){
+const areas = new Map([
+  ["WA12", ["yes", "You’re in my core service area.", "Newton-le-Willows and Earlestown are on my regular rounds."]],
+  ["WN4", ["yes", "You’re in an area I cover.", "Ashton-in-Makerfield and Bryn are on my regular rounds."]],
+  ["WA5", ["yes", "You’re in an area I cover.", "I cover Great Sankey and selected parts of west Warrington."]],
+  ["WA1", ["maybe", "I cover selected WA1 addresses.", "I take enquiries around Padgate and Woolston."]],
+  ["WA2", ["maybe", "I cover selected WA2 addresses.", "I take enquiries around Orford, Fearnhead and Winwick."]],
+  ["WA3", ["maybe", "I cover selected WA3 addresses.", "I take enquiries around Culcheth and Croft."]],
+  ["WA9", ["maybe", "Your address may fit a regular round.", "I consider selected addresses in Bold and around St Helens."]],
+  ["WA10", ["maybe", "Your address may fit a regular round.", "I consider selected addresses around St Helens and Eccleston."]],
+  ["WA11", ["maybe", "Your address may fit a regular round.", "I cover Haydock and consider selected nearby addresses."]],
+  ["WA16", ["maybe", "Your address may fit a regular round.", "I consider selected addresses around High Legh and Knutsford."]],
+  ["WN2", ["maybe", "Your address may fit a regular round.", "I consider selected addresses around Hindley."]],
+  ["WN5", ["maybe", "You’re near my regular service area.", "I may be able to help, depending on the address and work."]]
+]);
 
-  return value
-    .toUpperCase()
-    .replace(/\s+/g,"")
-    .trim();
-
+function postcodeParts(raw) {
+  const compact = raw.toUpperCase().replace(/\s+/g, "");
+  if (!/^(?:GIR0AA|[A-Z]{1,2}\d[A-Z\d]?\d[ABD-HJLNP-UW-Z]{2})$/.test(compact)) return null;
+  return {district: compact.slice(0, -3), full: compact.slice(0, -3) + " " + compact.slice(-3)};
 }
 
+const form = document.getElementById("postcode-form");
+const input = document.getElementById("postcode");
+const result = document.getElementById("result");
+const actions = document.getElementById("actions");
+const quote = document.getElementById("quote-link");
+const email = document.getElementById("email-link");
 
-function showResult(type,title,message,postcode){
-
-  const result =
-    document.getElementById("result");
-
-  const whatsapp =
-    document.getElementById("whatsapp");
-
-
-  result.className =
-    "result " + type;
-
-
-  result.innerHTML =
-    '<span class="result-title">' +
-    title +
-    '</span>' +
-    message;
-
-
-  whatsapp.style.display =
-    "inline-block";
-
-
-  const text =
-    "Hi Karl, I used the postcode checker on the KS Garden Services website. My postcode is " +
-    postcode +
-    ". Could you confirm whether you cover my address?";
-
-
-  whatsapp.href =
-    "mailto:info@ksgardenservices.co.uk?subject=" +
-    encodeURIComponent("Website service-area enquiry — " + postcode) +
-    "&body=" + encodeURIComponent(text + "\n\nName: \nFull garden address: \nWork required: ");
-
+function showResult(type, title, detail) {
+  const heading = document.createElement("strong");
+  heading.className = "result-title";
+  heading.textContent = title;
+  result.className = "result " + type;
+  result.replaceChildren(heading, document.createTextNode(detail));
 }
 
-
-
-function checkPostcode(){
-
-  const input =
-    document.getElementById("postcode");
-
-  const postcode =
-    cleanPostcode(input.value);
-
-
-  if(postcode.length < 5){
-
-    showResult(
-      "no",
-      "Please enter your full postcode.",
-      "For example: WA12 0AT.",
-      postcode
-    );
-
+form.addEventListener("submit", function (event) {
+  event.preventDefault();
+  const postcode = postcodeParts(input.value);
+  if (!postcode) {
+    input.setAttribute("aria-invalid", "true");
+    actions.hidden = true;
+    showResult("no", "Enter a full UK postcode.", "For example, WA12 0AT.");
+    input.focus();
     return;
-
   }
-
-
-
-  /* =================================
-     WA12
-     NEWTON-LE-WILLOWS / EARLESTOWN
-     CORE SERVICE AREA
-  ================================= */
-
-  if(postcode.startsWith("WA12")){
-
-    showResult(
-      "yes",
-      "✓ Yes — you're in our core service area.",
-      "Newton-le-Willows, Earlestown and the surrounding WA12 area are covered for regular garden maintenance.",
-      postcode
-    );
-
-    return;
-
+  input.removeAttribute("aria-invalid");
+  input.value = postcode.full;
+  const coverage = areas.get(postcode.district);
+  if (coverage) {
+    showResult(...coverage);
+  } else {
+    showResult("no", "This is outside my usual regular rounds.", "I may still be able to help with larger one-off jobs.");
   }
-
-
-
-  /* =================================
-     WN4
-     ASHTON-IN-MAKERFIELD / BRYN
-  ================================= */
-
-  if(postcode.startsWith("WN4")){
-
-    showResult(
-      "yes",
-      "✓ Yes — we cover your area.",
-      "Ashton-in-Makerfield and Bryn are within our regular garden maintenance area.",
-      postcode
-    );
-
-    return;
-
-  }
-
-
-
-  /* =================================
-     WA5
-     GREAT SANKEY / WEST WARRINGTON
-  ================================= */
-
-  if(postcode.startsWith("WA5")){
-
-    showResult(
-      "yes",
-      "✓ Yes — we cover your area.",
-      "Great Sankey and selected nearby WA5 locations are within our regular service area.",
-      postcode
-    );
-
-    return;
-
-  }
-
-
-
-  /* =================================
-     WA1
-     WARRINGTON
-  ================================= */
-
-  if(postcode.startsWith("WA1")){
-
-    showResult(
-      "maybe",
-      "You're within our Warrington working area.",
-      "We cover selected WA1 locations including areas around Padgate and Woolston. Send us your full address and we'll confirm availability.",
-      postcode
-    );
-
-    return;
-
-  }
-
-
-
-  /* =================================
-     WA2
-     ORFORD / FERNHEAD / WINWICK
-  ================================= */
-
-  if(postcode.startsWith("WA2")){
-
-    showResult(
-      "maybe",
-      "You're within our Warrington working area.",
-      "We cover selected WA2 locations including Orford, Fearnhead and Winwick. Send us your full address and we'll confirm availability.",
-      postcode
-    );
-
-    return;
-
-  }
-
-
-
-  /* =================================
-     WA3
-     CULCHETH / CROFT
-  ================================= */
-
-  if(postcode.startsWith("WA3")){
-
-    showResult(
-      "maybe",
-      "You're within our Warrington working area.",
-      "We cover selected WA3 locations including Culcheth and Croft. Send us your full address and we'll confirm availability.",
-      postcode
-    );
-
-    return;
-
-  }
-
-
-
-  /* =================================
-     WA11
-     HAYDOCK / EAST ST HELENS
-  ================================= */
-
-  if(postcode.startsWith("WA11")){
-
-    showResult(
-      "maybe",
-      "You're close to our regular service area.",
-      "We cover Haydock and selected nearby locations. Send us your full address and we'll confirm whether it fits one of our regular rounds.",
-      postcode
-    );
-
-    return;
-
-  }
-
-
-
-  /* =================================
-     WA9
-     SELECTED EAST ST HELENS
-  ================================= */
-
-  if(postcode.startsWith("WA9")){
-
-    showResult(
-      "maybe",
-      "You're close to our regular service area.",
-      "Some locations in this postcode district may be covered depending on the exact address and round availability.",
-      postcode
-    );
-
-    return;
-
-  }
-
-
-
-  /* =================================
-     NEARBY AREAS
-  ================================= */
-
-  if(
-    postcode.startsWith("WA10") ||
-    postcode.startsWith("WN5")
-  ){
-
-    showResult(
-      "maybe",
-      "You're just outside our main regular area.",
-      "We may still be able to help depending on your exact location, the work required and current availability.",
-      postcode
-    );
-
-    return;
-
-  }
-
-
-
-  /* =================================
-     OUTSIDE AREA
-  ================================= */
-
-  showResult(
-    "no",
-    "This postcode is outside our normal regular rounds.",
-    "We concentrate our regular maintenance rounds around Newton-le-Willows and selected nearby areas. Larger one-off gardening jobs further away may still be considered.",
-    postcode
-  );
-
-}
-
-
-
-document
-  .getElementById("postcode")
-  .addEventListener(
-    "keydown",
-    function(event){
-
-      if(event.key === "Enter"){
-        checkPostcode();
-      }
-
-    }
-  );
-
+  quote.hidden = !coverage;
+  email.href = "mailto:info@ksgardenservices.co.uk?subject=" +
+    encodeURIComponent("Service area enquiry: " + postcode.full) +
+    "&body=" + encodeURIComponent("Hi Karl, could you check whether you cover my address? My postcode is " + postcode.full + ".");
+  actions.hidden = false;
+});
+
+input.addEventListener("input", function () {
+  input.removeAttribute("aria-invalid");
+  result.className = "result";
+  result.replaceChildren();
+  actions.hidden = true;
+});
 </script>
-
-
 </body>
-
 </html>
