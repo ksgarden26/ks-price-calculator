@@ -123,3 +123,6 @@ html{box-sizing:border-box}body{margin:0}*,*::before,*::after{box-sizing:inherit
  .user-website .site-nav-v2 .site-logo{padding:4px 0}
  .user-website .site-nav-v2 .site-logo .responsive-image img{width:96px!important;height:96px!important;max-width:96px!important;max-height:96px!important}
 }
+
+/* Keep small footer headings readable on the shared pale background. */
+.site-footer-v2 .footer2-heading{color:#625b50}
